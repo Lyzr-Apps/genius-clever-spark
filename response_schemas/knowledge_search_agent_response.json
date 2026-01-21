@@ -1,0 +1,66 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "697126ecd6d0dcaec1118b49",
+  "agent_purpose": "assistant",
+  "description": "Knowledge search agent that provides answers with source citations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        {
+          "document": "string",
+          "page": "string",
+          "relevance": "string"
+        }
+      ],
+      "confidence": "number",
+      "information_found": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "answer": "The requested information is contained in the document. Specifically, it discusses the relevant topic on page 5, where it details the impact of the new regulations on industry practices. The document highlights that these changes could lead to significant improvements in efficiency and compliance across multiple sectors.",
+      "sources": [
+        {
+          "document": "Industry Practices Report",
+          "page": "5",
+          "relevance": "Details the impact of new regulations"
+        }
+      ],
+      "confidence": 0.9,
+      "information_found": true
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-21T19:20:22.891318",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "answer": "The requested information is contained in the document. Specifically, it discusses the relevant topic on page 5, where it details the impact of the new regulations on industry practices. The document highlights that these changes could lead to significant improvements in efficiency and compliance across multiple sectors.",
+      "sources": [
+        {
+          "document": "Industry Practices Report",
+          "page": "5",
+          "relevance": "Details the impact of new regulations"
+        }
+      ],
+      "confidence": 0.9,
+      "information_found": true
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 200}
+      },
+      {
+        "id": "knowledge_search_agent",
+        "type": "Agent",
+        "label": "Knowledge Search Agent",
+        "nodeCategory": "agent",
+        "position": {"x": 400, "y": 200},
+        "data": {
+          "agent_id": "697126ecd6d0dcaec1118b49",
+          "agent_name": "Knowledge Search Agent",
+          "agent_type": "single",
+          "has_knowledge_base": true,
+          "rag_id": "697126ae42263af0ef9d45a9",
+          "rag_name": "userpdfknowledgebaseru1x"
+        }
+      },
+      {
+        "id": "response_output",
+        "type": "Output",
+        "label": "Answer with Citations",
+        "nodeCategory": "end",
+        "position": {"x": 700, "y": 200}
+      }
+    ],
+    "edges": [
+      {"source": "user_input", "target": "knowledge_search_agent"},
+      {"source": "knowledge_search_agent", "target": "response_output"}
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "697126ecd6d0dcaec1118b49",
+      "name": "Knowledge Search Agent",
+      "type": "single",
+      "description": "Searches through uploaded PDF documents to find relevant information and generates accurate, well-cited answers to user queries with source references and page numbers",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "697126ae42263af0ef9d45a9",
+      "rag_name": "userpdfknowledgebaseru1x",
+      "response_schema": "response_schemas/knowledge_search_agent_response.json"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-21T00:00:00Z",
+    "total_agents": 1,
+    "workflow_type": "single_agent"
+  }
+}
